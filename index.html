@@ -1,189 +1,428 @@
 <!DOCTYPE html>
-<!--Aquest és un comentari html destinat a humans. HTML significa Llenguatge de Marques de HiperText.
-HiperText significa que va més enllà del text, imatges, videos, enllaços, gifs, stickers, audios, etc.-->
-
 <html lang="ca">
-  <!--La llengua utilitzada dins del còdi és català, si fos espanyol seria "es", anglès "en", alemany "de", francès "fr" --> 
 <head>
-  <!--Tots els HTML és divideixen en 2 parts "head" i "body". El head conté informació per la màquina i el body
-  conté informació per la persona-->
   <meta charset="UTF-8">
-  <!--Meta vol dir metainformació es a dir informació sobre l'informació, Charset vol dir conjunt (set) de caràcters
-  (char) i (UTF.8) és un format que permet que surtin lletres com la "Ç" o la "Ñ" o "els accents" i un milió de caràcters i 
-  emoticones diferents. UTF significa Unicode Transformation Formats de 8 bits.-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--És una metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà al tamany del dispositiu perquè
-  width és l'amplada i device-width vol dir que es veurà bé en un mòbil, tablet, PC, cinema, etc. Això es diu disseny
-  adaptable o "responsive design"-->
-  
-  <title> Comparem IA i Google Acadèmic</title>
-  <!--"Title" es el títol de la pestanya del navegador-->
+
+  <title>Comparem IA i Google Acadèmic</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!--La línia anterior fa que sigui posible crear un menú desplegable amb bootstrap i que les línies 26-74 -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-  <!--Les pàgines web que començen amb "CDN" Content Delivery Network són molt importants en informàtica
-  i en codi perquè fan posible incloure en el nostre còdi una biblioteca. En aquest cas la biblioteca és
-  del tipus "CSS" Cascade Style Sheet= fulls D'estils en Cascada. Ho sabem perquè acaba en .CSS. 
-  CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web, per 
-  exemple: tipus de lletra, marges, la mida de la lletra, els colors, estil, etc. En canvi, amb HTML
-  programem només l'esquelet o l'estructura bàsica que uneix tot. Per últim, existeix el Javascript 
-  que permet el comportament interactiu i els canvis. La suma de HTML+Javascript+CSS permet fer 
-  quelsevol web. Els videojocs tindran molt Javascript. Per exemple: si nosaltres fosim una pàgina web
-  seriem l'esquelet seria = HTML, després CSS seria la nostra roba inclós la nostra carn i el Javascript
-  ens permetria respirar, moure, estudiar, etc. En una casa seria HTML = les bigues i les parets,
-  l'estil seria la pintura de les parets, i el Javascript seria l'alarma, el timbre, els llums o el rec
-  automàtic.-->
+
   <style>
-    /*L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris
-    es posen amb un "asterisc" i una "barra inclinada" a diferència del comentaris de HTML. Que és 
-    posava menor que "signe d'administració <!-- -->. Si porta asterisc barra en un comentari multilineal i si
-    porta només dos barres a l'inici és un comentari d'una linia per Javascript.*/
-    /*L'estructura del CSS no té menor que i major que. Sempre té l'estructura 
-    etiqueta {
-    propietat1: valor1;
-    propietat2: valor2
-    }
-    
-    Exemples:
-    En el còdi HTML jo he escrit un títol: <h1> Estudiem l'enciam </h1>
-    h1 és una etiqueta de HTML que permet fer títols més grans, h2 faria el títol més petits fins h6 molt petit.
-    En el còdi CSS El que fem es modificar el HTML, si vul modificar el títol h1 en escriure:
-    h1{
-    color:pink;
-    font size:32px;
-    font family:100sans-serif;
-    }
-    Amb això hem aconseguit canviar l'estil del títol, concretament el color ara es rosa, abans era negre,
-    la mida és 32pixels i el tipus de lletra és sans-serif*/
-    /*Només hi han tres families de lletra, serien: sans-serif, serif i monospace. Els tres tipus de lletres de forma
-    diferent i tenen caracteristiques diferénts. La paraula Serif tradueix a vegades con "Serifa" però el nom correcte es "gràcia"
-    i serien els adornaments que tenen les lletres */ 
-  
-    
-    /* 1. Submenús en mode fosc */
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
-      border-color: #444;
-    }
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
-    }
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
+    /* Estils generals */
+    :root {
+      --verd: #2e7d32;
+      --verd-fosc: #1b5e20;
+      --verd-clar: #e8f5e9;
+      --fons: #f4f7f4;
+      --text: #26332a;
     }
 
-    /* 2. Botó mode fosc/clar només icona */
-    #themeToggle {
+    body {
+      background: var(--fons);
+      color: var(--text);
+      font-family: inherit;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Menú de navegació */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e3ebe3;
+    }
+
+    .navbar-brand {
+      color: var(--verd-fosc) !important;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--verd) !important;
+    }
+
+    .dropdown-menu {
       border: none;
-      background: transparent;
-      font-size: 1.3rem;
-      color: inherit;
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
     }
 
-    /* 3. Hamburguesa blanca en mode fosc */
-    .navbar-toggler {
-      border: none;
-    }
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-    body[data-bs-theme="dark"] .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    .dropdown-item {
+      border-radius: 8px;
+      padding: 9px 12px;
     }
 
-    /* 4. Logo circular i adaptatiu */
+    .dropdown-item:hover {
+      background: var(--verd-clar);
+      color: var(--verd-fosc);
+    }
+
+    /* Logo */
     .logo {
       width: 40px;
       height: 40px;
       object-fit: cover;
+      border: 2px solid #dcebdc;
     }
+
     @media (max-width: 576px) {
       .logo {
         width: 30px;
         height: 30px;
       }
     }
+
     @media (min-width: 992px) {
       .logo {
         width: 50px;
         height: 50px;
       }
     }
+
+    /* Botó de mode clar/fosc */
+    #themeToggle {
+      border: none;
+      background: transparent;
+      font-size: 1.3rem;
+      color: inherit;
+      padding: 8px 12px;
+      border-radius: 50%;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    #themeToggle:hover {
+      background: var(--verd-clar);
+      transform: rotate(12deg);
+    }
+
+    /* Contingut principal */
+    main {
+      max-width: 1050px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e8f5e9, #ffffff);
+      border-radius: 22px;
+      padding: 45px 35px;
+      margin-bottom: 30px;
+      border: 1px solid #dcebdc;
+      box-shadow: 0 8px 25px rgba(46,125,50,0.08);
+    }
+
+    .hero h1 {
+      color: var(--verd-fosc);
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      margin-bottom: 0;
+    }
+
+    .intro {
+      background: white;
+      border-radius: 16px;
+      padding: 22px 25px;
+      margin-bottom: 28px;
+      border-left: 5px solid var(--verd);
+      box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    }
+
+    /* Títol dels projectes */
+    .section-title {
+      color: var(--verd-fosc);
+      font-weight: 700;
+      margin: 30px 0 18px;
+    }
+
+    .section-title i {
+      margin-right: 9px;
+    }
+
+    /* Targetes dels trimestres */
+    .project-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .project-list li {
+      background: white;
+      padding: 23px 25px;
+      border-radius: 15px;
+      border-left: 5px solid var(--verd);
+      box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+      line-height: 1.8;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-list li:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 24px rgba(0,0,0,0.09);
+    }
+
+    .project-list li:nth-child(2) {
+      border-left-color: #3985bd;
+    }
+
+    .project-list li:nth-child(3) {
+      border-left-color: #d69a32;
+    }
+
+    .project-list li u {
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 5px;
+      color: var(--verd-fosc);
+    }
+
+    /* Enllaços */
+    a {
+      color: #26733b;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Caixa final */
+    .footer-box {
+      background: linear-gradient(135deg, #e8f5e9, #f8fff8);
+      border: 1px solid #dcebdc;
+      border-radius: 16px;
+      padding: 22px 25px;
+      margin-top: 30px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    }
+
+    /* Mode fosc */
+    body[data-bs-theme="dark"] {
+      background: #171d19;
+      color: #e7eee8;
+    }
+
+    body[data-bs-theme="dark"] .navbar {
+      background: rgba(35, 43, 37, 0.97);
+      border-bottom-color: #3b483e;
+    }
+
+    body[data-bs-theme="dark"] .navbar-brand {
+      color: #a5d6a7 !important;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-menu {
+      background-color: #2c2c2c;
+      border-color: #444;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item {
+      color: #f8f9fa;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item:hover,
+    body[data-bs-theme="dark"] .dropdown-item:focus {
+      background-color: #3c3c3c;
+      color: #ffffff;
+    }
+
+    body[data-bs-theme="dark"] .hero {
+      background: linear-gradient(135deg, #263d2b, #202a23);
+      border-color: #405b45;
+    }
+
+    body[data-bs-theme="dark"] .hero h1,
+    body[data-bs-theme="dark"] .section-title,
+    body[data-bs-theme="dark"] .project-list li u {
+      color: #a5d6a7;
+    }
+
+    body[data-bs-theme="dark"] .intro,
+    body[data-bs-theme="dark"] .project-list li {
+      background: #242d27;
+      color: #e7eee8;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+    }
+
+    body[data-bs-theme="dark"] .footer-box {
+      background: #263d2b;
+      border-color: #405b45;
+    }
+
+    body[data-bs-theme="dark"] a {
+      color: #a5d6a7;
+    }
+
+    body[data-bs-theme="dark"] #themeToggle:hover {
+      background: #354c39;
+    }
+
+    body[data-bs-theme="dark"] .navbar-toggler {
+      border: none;
+    }
+
+    body[data-bs-theme="dark"] .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* Adaptació a mòbils */
+    @media (max-width: 576px) {
+      .hero {
+        padding: 30px 22px;
+      }
+
+      .project-list li {
+        padding: 19px;
+      }
+
+      main {
+        padding-top: 25px !important;
+      }
+    }
   </style>
 </head>
+
 <body data-bs-theme="light">
+
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+  <nav class="navbar navbar-expand-lg shadow-sm sticky-top">
     <div class="container-fluid">
-      <!-- 5. Logo i text -->
+
       <a class="navbar-brand d-flex align-items-center" href="#">
         <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
         <span class="fw-bold">Web De Nehal</span>
       </a>
 
       <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav"
+        aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <!-- Prpjecte 1 -->
+
+          <!-- Primer trimestre -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-diagram-project me-1"></i>Primer trimestre
             </a>
+
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="https://nelhatmi.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació </a></li>
-              <li><a class="dropdown-item" href="https://nelhatmi.github.io/t"><i class="fa-solid fa-database me-1"></i> Analitzem informació </a></li>
+              <li>
+                <a class="dropdown-item" href="https://nelhatmi.github.io/ia">
+                  <i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="https://nelhatmi.github.io/t">
+                  <i class="fa-solid fa-database me-1"></i> Analitzem informació
+                </a>
+              </li>
             </ul>
           </li>
-          <!-- Projecte 2 -->
+
+          <!-- Segon trimestre -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
             </a>
+
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-cogs me-1"></i> Projecte 2.2
+                </a>
+              </li>
             </ul>
           </li>
+
         </ul>
+
         <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+        <button id="themeToggle" class="ms-2" aria-label="Canviar tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
       </div>
     </div>
   </nav>
 
   <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Benvinguts als Projectes</h1>
-    <p class="lead"> Soc Nehal de 4t ESO de l'<a href https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> de la matèria Digitalització</p>
-    Els temes que farem els tres trimestres són:
-    <ul>
-      <li><u>1r Trimestre</u>: l'objectiu és tenir un <b>esperit crític i científic</b> en la recerca d'informació comparant la informació
-        de <a href="https://scholar.google.com/?hl=ca">Google Acadèmic </a> 
+
+    <section class="hero">
+      <h1 class="display-5 fw-bold mb-3">
+        Benvinguts als Projectes
+      </h1>
+
+      <p class="lead">
+        Soc Nehal de 4t ESO de l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> de la matèria Digitalització
+      </p>
+    </section>
+
+    <section class="intro">
+      <h2 class="section-title mt-0">
+        <i class="fa-solid fa-book-open"></i>Els temes que farem els tres trimestres són:
+      </h2>
+    </section>
+
+    <ul class="project-list">
+
+      <li>
+        <u>1r Trimestre</u>: l'objectiu és tenir un <b>esperit crític i científic</b> en la recerca d'informació comparant la informació
+        de <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>
         amb un model de llenguatge gegant
-           <i> LLM (Large Language Model) </i> que no és 
-          intel·ligència artificial general perquè no existeix, perquè és intel·ligència artificial estreta.
-      Cada estudiant estudiarà una fruita o verdura diferent i compararem en el meu cas l'enciam ecològic i convencional
-      concretament si té més nutrients beneficiosos com: vitamines, minerals, polifenols, carotenoides...etc. </li>
-      <li><u>2n Trimestre</u>: l'objectiu és saber analitzar dades i treure conclusions pròpies.
+        <i> LLM (Large Language Model) </i> que no és
+        intel·ligència artificial general perquè no existeix, perquè és intel·ligència artificial estreta.
+        Cada estudiant estudiarà una fruita o verdura diferent i compararem en el meu cas l'enciam ecològic i convencional
+        concretament si té més nutrients beneficiosos com: vitamines, minerals, polifenols, carotenoides...etc.
+      </li>
+
+      <li>
+        <u>2n Trimestre</u>: l'objectiu és saber analitzar dades i treure conclusions pròpies.
         Cada estudiant analitzarà la contaminació de una ciutat catalana diferent
-        des de l'1 de gener de 1991 fins al 31 de desembre de 2026, hora a hora i dia a dia. 
-        També analitzarem com influencia la meteorología amb dades cada mitja hora desde els anys 90 
-      Per últim ho relacionarem amb les infeccions respiratòries registrades cada dia des del 1 de gener de 2012
-      dels centres d'atenció primària de la meva ciutat que serà...</li> 
-       <li><u>3r Trimestre</u>: l'objectiu és ser creatiu utilitzant eines molt avançades de aprenentatge automàtic com ml5.js
-         que permetrà que quan jo miro la càmara del meu ordinador detecti els sentiments de la meva cara i canvii la forma o la cara del personatge de còmic que he triat.
+        des de l'1 de gener de 1991 fins al 31 de desembre de 2026, hora a hora i dia a dia.
+        També analitzarem com influencia la meteorología amb dades cada mitja hora desde els anys 90
+        Per últim ho relacionarem amb les infeccions respiratòries registrades cada dia des del 1 de gener de 2012
+        dels centres d'atenció primària de la meva ciutat que serà...
+      </li>
+
+      <li>
+        <u>3r Trimestre</u>: l'objectiu és ser creatiu utilitzant eines molt avançades de aprenentatge automàtic com ml5.js
+        que permetrà que quan jo miro la càmara del meu ordinador detecti els sentiments de la meva cara i canvii la forma o la cara del personatge de còmic que he triat.
+      </li>
+
     </ul>
-    <p class="lead">Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8.
-      Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
+
+    <section class="footer-box">
+      <p class="lead mb-0">
+        Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8.
+        Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.
+      </p>
+    </section>
+
   </main>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
     // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
@@ -201,5 +440,6 @@ HiperText significa que va més enllà del text, imatges, videos, enllaços, gif
       }
     });
   </script>
+
 </body>
 </html>
