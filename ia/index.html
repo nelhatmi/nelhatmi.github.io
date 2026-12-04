@@ -164,3 +164,112 @@
 </body>
 </html>
 
+/* 5. Decoració general de la pàgina */
+body {
+  background-color: #f4f4f4;
+  transition: background-color 0.3s ease;
+}
+
+/* 6. Barra de navegació */
+.navbar {
+  background-color: #ffffff;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-brand {
+  transition: opacity 0.3s ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.75;
+}
+
+.nav-link {
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #777777 !important;
+}
+
+/* 7. Contingut principal */
+main {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 35px !important;
+  margin-top: 35px;
+  margin-bottom: 35px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* 8. Títol principal */
+main h1 {
+  padding-bottom: 18px;
+  border-bottom: 2px solid #dedede;
+}
+
+/* 9. Enllaços */
+main a {
+  color: #666666;
+  text-decoration: underline;
+  text-decoration-color: #bbbbbb;
+  transition: color 0.3s ease;
+}
+
+main a:hover {
+  color: #000000;
+}
+
+/* 10. Separació dels paràgrafs */
+main p {
+  margin-bottom: 25px;
+}
+
+/* 11. Imatges */
+main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #dddddd;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin: 15px 0;
+}
+
+/* 12. Mode fosc */
+body[data-bs-theme="dark"] {
+  background-color: #151515;
+}
+
+body[data-bs-theme="dark"] .navbar {
+  background-color: #222222;
+  border-bottom-color: #444444;
+}
+
+body[data-bs-theme="dark"] main {
+  background-color: #222222;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+body[data-bs-theme="dark"] main h1 {
+  border-bottom-color: #555555;
+}
+
+body[data-bs-theme="dark"] main a {
+  color: #d0d0d0;
+}
+
+body[data-bs-theme="dark"] main a:hover {
+  color: #ffffff;
+}
+
+/* 13. Adaptació a mòbils */
+@media (max-width: 576px) {
+  main {
+    padding: 20px !important;
+    margin-top: 15px;
+    border-radius: 10px;
+  }
+}
+
