@@ -1,149 +1,334 @@
+
 <!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Web De Nehal</title>
+  <title>Web De Nehal</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
   <style>
-    /* 1. Submenús en mode fosc */
+    /* 1. Estil general */
+    body {
+      background-color: #f1f1f1;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* 2. Barra de navegació */
+    .navbar {
+      background-color: #ffffff;
+      padding: 12px 20px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .navbar-brand {
+      transition: opacity 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      opacity: 0.75;
+    }
+
+    .nav-link {
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #777 !important;
+    }
+
+    /* 3. Submenús en mode fosc */
     body[data-bs-theme="dark"] .dropdown-menu {
       background-color: #2c2c2c !important;
       border-color: #444;
     }
+
     body[data-bs-theme="dark"] .dropdown-item {
       color: #f8f9fa !important;
     }
+
     body[data-bs-theme="dark"] .dropdown-item:hover,
     body[data-bs-theme="dark"] .dropdown-item:focus {
       background-color: #3c3c3c !important;
       color: #ffffff !important;
     }
 
-    /* 2. Botó mode fosc/clar només icona */
+    /* 4. Botó mode fosc/clar */
     #themeToggle {
       border: none;
       background: transparent;
       font-size: 1.3rem;
       color: inherit;
+      padding: 8px 12px;
+      transition: transform 0.3s ease;
     }
 
-    /* 3. Hamburguesa blanca en mode fosc */
+    #themeToggle:hover {
+      transform: rotate(15deg);
+    }
+
+    /* 5. Hamburguesa */
     .navbar-toggler {
       border: none;
     }
+
     .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
+
     body[data-bs-theme="dark"] .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    /* 4. Logo circular i adaptatiu */
+    /* 6. Logo */
     .logo {
       width: 40px;
       height: 40px;
       object-fit: cover;
     }
+
     @media (max-width: 576px) {
       .logo {
         width: 30px;
         height: 30px;
       }
     }
+
     @media (min-width: 992px) {
       .logo {
         width: 50px;
         height: 50px;
       }
     }
+
+    /* 7. Contingut principal */
+    main {
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 40px !important;
+      margin-top: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e8e8e8;
+    }
+
+    main h1 {
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e5e5e5;
+      margin-bottom: 30px !important;
+    }
+
+    main p {
+      margin-bottom: 25px;
+      line-height: 1.8;
+    }
+
+    main a {
+      color: #555555;
+      text-decoration: underline;
+      text-decoration-color: #bbbbbb;
+      text-underline-offset: 3px;
+      transition: color 0.3s ease;
+    }
+
+    main a:hover {
+      color: #000000;
+    }
+
+    /* 8. Imatges */
+    main img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid #dddddd;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin: 20px auto;
+    }
+
+    /* 9. Mode fosc */
+    body[data-bs-theme="dark"] {
+      background-color: #151515;
+    }
+
+    body[data-bs-theme="dark"] .navbar {
+      background-color: #222222;
+      border-bottom-color: #444444;
+    }
+
+    body[data-bs-theme="dark"] main {
+      background-color: #222222;
+      border-color: #383838;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    body[data-bs-theme="dark"] main h1 {
+      border-bottom-color: #555555;
+    }
+
+    body[data-bs-theme="dark"] main a {
+      color: #d0d0d0;
+    }
+
+    body[data-bs-theme="dark"] main a:hover {
+      color: #ffffff;
+    }
+
+    body[data-bs-theme="dark"] main img {
+      border-color: #555555;
+    }
+
+    /* 10. Adaptació a mòbils */
+    @media (max-width: 576px) {
+      main {
+        padding: 22px !important;
+        margin-top: 15px;
+        border-radius: 12px;
+      }
+    }
   </style>
 </head>
+
 <body data-bs-theme="light">
+
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
     <div class="container-fluid">
-      <!-- 5. Logo i text -->
+
       <a class="navbar-brand d-flex align-items-center" href="#">
         <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
         <span class="fw-bold">Web De Nehal</span>
       </a>
 
-      <!-- Botó menú mòbil -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
+
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
           <!-- Projecte 1 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic
             </a>
+
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="https://nelhatmi.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació </a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-database me-1"></i> Projecte 1.2</a></li>
+              <li>
+                <a class="dropdown-item" href="https://nelhatmi.github.io/ia">
+                  <i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-database me-1"></i> Projecte 1.2
+                </a>
+              </li>
             </ul>
           </li>
+
           <!-- Projecte 2 -->
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
             </a>
+
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-cogs me-1"></i> Projecte 2.2
+                </a>
+              </li>
             </ul>
           </li>
+
         </ul>
+
         <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+        <button id="themeToggle" class="ms-2" aria-label="Canviar tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
       </div>
     </div>
   </nav>
 
   <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google Acadèmic</h1>
-    <p class="lead"> La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT,Gemini,Claude,Copilot,Grok i Perplexity<a href https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a> de la matèria Digitalització</p>
-   
 
-    L'objectiu és tenir un <b>espirit crític i científic</b> en la recerca
-    d'informació l'informació de <a href= https://scholar.google.com/?hl=ca/"> Google Acadèmic</a>amb 
-    un model de llenguatge gegant 
-    <i> LLM (large Language Model)/</i> que no és
-    intel·ligència artificial general perquè és intel·ligència artificial estreta.
-    Jo estudiaré l'enciam, concretament si hi ha diferències estadísticament significatives entre
-    els enciams ecològics i convencionals. Es a dir, si té més nutrients beneficiosos com: vitamines,
-    minerals, polifenols, carotenoides...etc, un enciam ecològic o convencional. </p>
-     <p class="lead"> He buscat en Google Acadèmic "lettuce organic vs conventional vitamin" i he trobat diversos 
-       articles científics que citaré en format APA7 amb taules i gràfics amb experiments reals</p>
+    <h1 class="display-5 fw-bold mb-4">
+      Comparació de la IA i Google Acadèmic
+    </h1>
 
-    <p class="lead"> El primer article que compararé amb una IA té la seguent refrència APA7.
-      APA7 vol dir Associació Americana de Psicòlegs sèptima edició. És molt important perquè es un sistema 
-      de citar articles científics que comença amb el cognoms dels autors i la inicial del nom seguit de 
-      l'any de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista i 
-      per finalitzar el volum de la revista i la pàgina inicial i final</p>
-    <p class="lead"> Bilalis D., Kanatas P., Patsiali S., Konstantas A.,  Akoumiana A. (2009) Comparison between conventional and organic floating systems for
- lettuce and tomato (Lactuca sativa and Lycopersicon esculentum) seedling production
-    Dimitrios Bilalis 1
-, Panagiotis Kanatas 2
-, Sotiria Patsiali 1
-, Aristidis Konstantas 1 and
- Konstantinos Akoumianakis
-      
-   En el meu cas, li he dit a ChatGPT que em doni un article de Google Acadèmic on em compari l'enciam ecològic amb el convencional
-   sense inventar-se les dades i que em digui el Doi. Al principi em va donar un article però quan li vaig demanar una taula d'aquell article
-   em va donar una taula d'un altre document. Després li vaig preguntar quant àcid cafèic i em va donar les dades del meu article: 
-      <ing src= "chatgpt.png"> 
-        Al preguntar-li com ha aconseguit l'accès em va dir això: <ing src= "chatgpt2.png">
-          
-    <p class="lead">Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
+    <p class="lead">
+      La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT,Gemini,Claude,Copilot,Grok i Perplexity
+      <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a>
+      de la matèria Digitalització
+    </p>
+
+    <p class="lead">
+      L'objectiu és tenir un <b>espirit crític i científic</b> en la recerca
+      d'informació l'informació de
+      <a href="https://scholar.google.com/?hl=ca/">Google Acadèmic</a> amb
+      un model de llenguatge gegant
+      <i>LLM (large Language Model)/</i> que no és
+      intel·ligència artificial general perquè és intel·ligència artificial estreta.
+      Jo estudiaré l'enciam, concretament si hi ha diferències estadísticament significatives entre
+      els enciams ecològics i convencionals. Es a dir, si té més nutrients beneficiosos com: vitamines,
+      minerals, polifenols, carotenoides...etc, un enciam ecològic o convencional.
+    </p>
+
+    <p class="lead">
+      He buscat en Google Acadèmic "lettuce organic vs conventional vitamin" i he trobat diversos
+      articles científics que citaré en format APA7 amb taules i gràfics amb experiments reals
+    </p>
+
+    <p class="lead">
+      El primer article que compararé amb una IA té la seguent refrència APA7.
+      APA7 vol dir Associació Americana de Psicòlegs sèptima edició. És molt important perquè es un sistema
+      de citar articles científics que comença amb el cognoms dels autors i la inicial del nom seguit de
+      l'any de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista i
+      per finalitzar el volum de la revista i la pàgina inicial i final
+    </p>
+
+    <p class="lead">
+      Bilalis D., Kanatas P., Patsiali S., Konstantas A., Akoumiana A. (2009)
+      Comparison between conventional and organic floating systems for
+      lettuce and tomato (Lactuca sativa and Lycopersicon esculentum) seedling production
+      Dimitrios Bilalis 1, Panagiotis Kanatas 2, Sotiria Patsiali 1, Aristidis Konstantas 1 and
+      Konstantinos Akoumianakis
+    </p>
+
+    <p class="lead">
+      En el meu cas, li he dit a ChatGPT que em doni un article de Google Acadèmic on em compari l'enciam ecològic amb el convencional
+      sense inventar-se les dades i que em digui el Doi. Al principi em va donar un article però quan li vaig demanar una taula d'aquell article
+      em va donar una taula d'un altre document. Després li vaig preguntar quant àcid cafèic i em va donar les dades del meu article:
+    </p>
+
+    <img src="chatgpt.png" alt="Resposta de ChatGPT">
+
+    <p class="lead">
+      Al preguntar-li com ha aconseguit l'accès em va dir això:
+    </p>
+
+    <img src="chatgpt2.png" alt="Explicació de ChatGPT">
+
+    <p class="lead">
+      Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.
+    </p>
+
   </main>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
     // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
@@ -161,5 +346,6 @@
       }
     });
   </script>
+
 </body>
 </html>
