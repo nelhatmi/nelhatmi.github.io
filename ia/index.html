@@ -9,182 +9,327 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    /* 1. Estil general */
-    body {
-      background-color: #f1f1f1;
-      transition: background-color 0.3s ease, color 0.3s ease;
+    :root {
+      --accent: #777777;
+      --accent-light: #eeeeee;
+      --page-bg: #f2f2f2;
+      --card-bg: #ffffff;
+      --text-color: #222222;
+      --muted: #666666;
+      --border-color: #e5e5e5;
     }
 
-    /* 2. Barra de navegació */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--page-bg);
+      color: var(--text-color);
+      transition: background-color .3s ease, color .3s ease;
+    }
+
+    /* Barra de navegació */
     .navbar {
-      background-color: #ffffff;
+      background: var(--card-bg);
       padding: 12px 20px;
-      border-bottom: 1px solid #e5e5e5;
+      border-bottom: 1px solid var(--border-color);
     }
 
     .navbar-brand {
-      transition: opacity 0.3s ease;
+      transition: opacity .3s ease;
     }
 
     .navbar-brand:hover {
-      opacity: 0.75;
+      opacity: .75;
     }
 
     .nav-link {
-      transition: color 0.3s ease;
+      transition: color .3s ease;
     }
 
     .nav-link:hover {
-      color: #777 !important;
+      color: var(--accent) !important;
     }
 
-    /* 3. Submenús en mode fosc */
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
-      border-color: #444;
+    .navbar-toggler {
+      border: none;
     }
 
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
+    .navbar-toggler:focus {
+      box-shadow: none;
     }
 
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
+    /* Logo */
+    .logo {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
     }
 
-    /* 4. Botó mode fosc/clar */
+    /* Menús desplegables */
+    .dropdown-menu {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.08);
+    }
+
+    .dropdown-item {
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    /* Botó de tema */
     #themeToggle {
       border: none;
       background: transparent;
       font-size: 1.3rem;
       color: inherit;
       padding: 8px 12px;
-      transition: transform 0.3s ease;
+      transition: transform .3s ease;
     }
 
     #themeToggle:hover {
       transform: rotate(15deg);
     }
 
-    /* 5. Hamburguesa */
-    .navbar-toggler {
-      border: none;
+    /* Contingut principal */
+    main {
+      max-width: 1050px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 42px !important;
+      margin-top: 35px;
+      margin-bottom: 35px;
+      box-shadow: 0 6px 25px rgba(0,0,0,.06);
+      border: 1px solid var(--border-color);
     }
 
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    .main-title {
+      font-weight: 750;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 30px;
+    }
+
+    /* Blocs d'informació */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 25px 0;
+      box-shadow: 0 3px 12px rgba(0,0,0,.035);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .section-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 20px rgba(0,0,0,.07);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-heading i {
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .section-card p {
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Text destacat */
+    .intro-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    /* Referència de l'article */
+    .reference {
+      background: var(--page-bg);
+      border-radius: 10px;
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      line-height: 1.8;
+    }
+
+    /* Galeria d'imatges */
+    .image-card {
+      background: var(--page-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 22px 0;
+      overflow: hidden;
+    }
+
+    .image-card img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 650px;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 14px rgba(0,0,0,.08);
+      background: white;
+    }
+
+    .image-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.6;
+      margin: 14px 5px 2px;
+    }
+
+    .image-caption strong {
+      display: block;
+      color: var(--text-color);
+      margin-bottom: 4px;
+    }
+
+    /* Galeria de captures */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-grid .image-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    /* Conclusió */
+    .conclusion {
+      background: var(--accent-light);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px;
+      margin-top: 25px;
+    }
+
+    .conclusion h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    main a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #aaaaaa;
+      text-underline-offset: 3px;
+    }
+
+    main a:hover {
+      color: var(--accent);
+    }
+
+    /* Mode fosc */
+    body[data-bs-theme="dark"] {
+      --page-bg: #151515;
+      --card-bg: #222222;
+      --text-color: #eeeeee;
+      --muted: #bbbbbb;
+      --border-color: #3b3b3b;
+      --accent-light: #303030;
+    }
+
+    body[data-bs-theme="dark"] .navbar {
+      background: #222222;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-menu {
+      background: #2c2c2c;
+      border-color: #444444;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item {
+      color: #eeeeee;
+    }
+
+    body[data-bs-theme="dark"] .dropdown-item:hover,
+    body[data-bs-theme="dark"] .dropdown-item:focus {
+      background: #3c3c3c;
+      color: white;
     }
 
     body[data-bs-theme="dark"] .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    /* 6. Logo */
-    .logo {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-    }
-
-    @media (max-width: 576px) {
-      .logo {
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    @media (min-width: 992px) {
-      .logo {
-        width: 50px;
-        height: 50px;
-      }
-    }
-
-    /* 7. Contingut principal */
-    main {
-      background-color: #ffffff;
-      border-radius: 18px;
-      padding: 40px !important;
-      margin-top: 35px;
-      margin-bottom: 35px;
-      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e8e8e8;
-    }
-
-    main h1 {
-      padding-bottom: 20px;
-      border-bottom: 2px solid #e5e5e5;
-      margin-bottom: 30px !important;
-    }
-
-    main p {
-      margin-bottom: 25px;
-      line-height: 1.8;
-    }
-
-    main a {
-      color: #555555;
-      text-decoration: underline;
-      text-decoration-color: #bbbbbb;
-      text-underline-offset: 3px;
-      transition: color 0.3s ease;
-    }
-
-    main a:hover {
-      color: #000000;
-    }
-
-    /* 8. Imatges */
-    main img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 12px;
-      border: 1px solid #dddddd;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-      margin: 20px auto;
-    }
-
-    /* 9. Mode fosc */
-    body[data-bs-theme="dark"] {
-      background-color: #151515;
-    }
-
-    body[data-bs-theme="dark"] .navbar {
-      background-color: #222222;
-      border-bottom-color: #444444;
-    }
-
-    body[data-bs-theme="dark"] main {
-      background-color: #222222;
-      border-color: #383838;
-      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
-    }
-
-    body[data-bs-theme="dark"] main h1 {
-      border-bottom-color: #555555;
-    }
-
-    body[data-bs-theme="dark"] main a {
-      color: #d0d0d0;
-    }
-
-    body[data-bs-theme="dark"] main a:hover {
-      color: #ffffff;
-    }
-
-    body[data-bs-theme="dark"] main img {
+    body[data-bs-theme="dark"] .image-card img {
       border-color: #555555;
     }
 
-    /* 10. Adaptació a mòbils */
-    @media (max-width: 576px) {
+    /* Peu de pàgina */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 10px 0 25px;
+      font-size: .9rem;
+    }
+
+    /* Adaptació a mòbils */
+    @media (max-width: 768px) {
       main {
-        padding: 22px !important;
-        margin-top: 15px;
+        padding: 25px !important;
+        margin-top: 18px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .logo {
+        width: 32px;
+        height: 32px;
+      }
+
+      main {
+        padding: 17px !important;
         border-radius: 12px;
+      }
+
+      .section-card {
+        padding: 17px;
+      }
+
+      .main-title {
+        font-size: 1.8rem;
       }
     }
   </style>
@@ -192,8 +337,8 @@
 
 <body data-bs-theme="light">
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+  <!-- Barra de navegació -->
+  <nav class="navbar navbar-expand-lg shadow-sm sticky-top">
     <div class="container-fluid">
 
       <a class="navbar-brand d-flex align-items-center" href="#">
@@ -201,51 +346,57 @@
         <span class="fw-bold">Web De Nehal</span>
       </a>
 
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav"
+        aria-expanded="false" aria-label="Obrir menú">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
 
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
-          <!-- Projecte 1 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> IA vs Google Acadèmic
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i>
+              IA vs Google Acadèmic
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
               <li>
                 <a class="dropdown-item" href="https://nelhatmi.github.io/ia">
-                  <i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació
+                  <i class="fa-solid fa-code me-1"></i>
+                  Comparem fonts d'informació
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-database me-1"></i> Projecte 1.2
+                  <i class="fa-solid fa-database me-1"></i>
+                  Projecte 1.2
                 </a>
               </li>
             </ul>
           </li>
 
-          <!-- Projecte 2 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Projecte 2
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown"
+              role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open me-1"></i>
+              Projecte 2
             </a>
 
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
               <li>
                 <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1
+                  <i class="fa-solid fa-chart-line me-1"></i>
+                  Projecte 2.1
                 </a>
               </li>
               <li>
                 <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-cogs me-1"></i> Projecte 2.2
+                  <i class="fa-solid fa-cogs me-1"></i>
+                  Projecte 2.2
                 </a>
               </li>
             </ul>
@@ -253,7 +404,6 @@
 
         </ul>
 
-        <!-- Botó mode clar/fosc -->
         <button id="themeToggle" class="ms-2" aria-label="Canviar tema">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -262,103 +412,249 @@
     </div>
   </nav>
 
-  <!-- Contingut -->
-  <main class="container py-5">
+  <!-- Contingut principal -->
+  <main class="container">
 
-    <h1 class="display-5 fw-bold mb-4">
+    <h1 class="main-title display-5">
       Comparació de la IA i Google Acadèmic
     </h1>
 
-    <p class="lead">
-      La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT,Gemini,Claude,Copilot,Grok i Perplexity
-      <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a>
-      de la matèria Digitalització
-    </p>
+    <!-- Bloc 1: Introducció -->
+    <section class="section-card">
 
-    <p class="lead">
-      L'objectiu és tenir un <b>espirit crític i científic</b> en la recerca
-      d'informació l'informació de
-      <a href="https://scholar.google.com/?hl=ca/">Google Acadèmic</a> amb
-      un model de llenguatge gegant
-      <i>LLM (large Language Model)/</i> que no és
-      intel·ligència artificial general perquè és intel·ligència artificial estreta.
-      Jo estudiaré l'enciam, concretament si hi ha diferències estadísticament significatives entre
-      els enciams ecològics i convencionals. Es a dir, si té més nutrients beneficiosos com: vitamines,
-      minerals, polifenols, carotenoides...etc, un enciam ecològic o convencional.
-    </p>
+      <h2 class="section-heading">
+        <i class="fa-solid fa-circle-info"></i>
+        Introducció
+      </h2>
 
-    <p class="lead">
-      He buscat en Google Acadèmic "lettuce organic vs conventional vitamin" i he trobat diversos
-      articles científics que citaré en format APA7 amb taules i gràfics amb experiments reals
-    </p>
+      <p class="lead">
+        La IA que utilitzarem és un LLM o model de llenguatge gran, com
+        ChatGPT, Gemini, Claude, Copilot, Grok i Perplexity.
+        Aquest treball forma part de la matèria de Digitalització de
+        l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/">Institut Pompeu Fabra</a>.
+      </p>
 
-    <p class="lead">
-      El primer article que compararé amb una IA té la seguent refrència APA7.
-      APA7 vol dir Associació Americana de Psicòlegs sèptima edició. És molt important perquè es un sistema
-      de citar articles científics que comença amb el cognoms dels autors i la inicial del nom seguit de
-      l'any de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista i
-      per finalitzar el volum de la revista i la pàgina inicial i final
-    </p>
+      <div class="intro-box">
+        <p class="lead mb-0">
+          L'objectiu és tenir un <b>esperit crític i científic</b> en la recerca
+          d'informació a <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>
+          amb un model de llenguatge gran, o
+          <i>LLM (Large Language Model)</i>, que no és intel·ligència artificial
+          general, sinó intel·ligència artificial estreta.
+        </p>
+      </div>
 
-    <p class="lead">
-      Bilalis D., Kanatas P., Patsiali S., Konstantas A., Akoumiana A. (2009)
-      Comparison between conventional and organic floating systems for
-      lettuce and tomato (Lactuca sativa and Lycopersicon esculentum) seedling production
-      Dimitrios Bilalis 1, Panagiotis Kanatas 2, Sotiria Patsiali 1, Aristidis Konstantas 1 and
-      Konstantinos Akoumianakis
-    </p>
+      <p class="lead">
+        Jo estudiaré l'enciam, concretament si hi ha diferències estadísticament
+        significatives entre els enciams ecològics i els convencionals. És a dir,
+        si un enciam ecològic o convencional té més nutrients beneficiosos,
+        com ara vitamines, minerals, polifenols i carotenoides.
+      </p>
 
-    <p class="lead">
-      En el meu cas, li he dit a ChatGPT que em doni un article de Google Acadèmic on em compari l'enciam ecològic amb el convencional
-      sense inventar-se les dades i que em digui el Doi. Al principi em va donar un article però quan li vaig demanar una taula d'aquell article
-      em va donar una taula d'un altre document. Després li vaig preguntar quant àcid cafèic i em va donar les dades del meu article:
-    </p>
+    </section>
 
-    <!-- Primera imatge de ChatGPT -->
-    <img src="chatgpt1.png" alt="Primera resposta de ChatGPT">
+    <!-- Bloc 2: Cerca científica -->
+    <section class="section-card">
 
-    <p class="lead">
-      Al preguntar-li com ha aconseguit l'accès em va dir això:
-    </p>
+      <h2 class="section-heading">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Cerca d'articles científics
+      </h2>
 
-    <!-- Segona imatge de ChatGPT -->
-    <img src="chatgpt2.png" alt="Explicació de ChatGPT">
+      <p class="lead">
+        He buscat a Google Acadèmic «lettuce organic vs conventional vitamin»
+        i he trobat diversos articles científics que citaré en format APA 7,
+        amb taules i gràfics basats en experiments reals.
+      </p>
 
-    <p class="lead">
-      Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.
-    </p>
-    
- <p class="lead">
-    Però abans de donar-me el article que he triat em donaba uns articles que no tenien res a veure, o em deia que no es volia inventar les coses.
-   Però igualment, al principi em va donar el nom del article triat però les dades eres erronies.
- </p>
+      <p class="lead">
+        El primer article que compararé amb una IA té la referència següent
+        en format APA 7.
+      </p>
 
-   <img src="conv.1.png">
+      <div class="reference">
+        <strong>Què és el format APA 7?</strong>
+        <p class="mb-0 mt-2">
+          APA 7 vol dir setena edició de les normes de l'American Psychological
+          Association. És un sistema per citar articles científics que comença
+          amb els cognoms dels autors i la inicial del nom, seguit de l'any de
+          publicació entre parèntesis, el títol de l'article, el nom de la
+          revista i, finalment, el volum i les pàgines.
+        </p>
+      </div>
 
-     <img src="conv.2.png">
+      <h3 class="mt-4 mb-3">Referència de l'article</h3>
 
-      <img src="conv.3.png">
+      <div class="reference">
+        Bilalis, D., Kanatas, P., Patsiali, S., Konstantas, A. i
+        Akoumianakis, K. (2009). <i>Comparison between conventional and
+        organic floating systems for lettuce and tomato (Lactuca sativa and
+        Lycopersicon esculentum) seedling production.</i>
+      </div>
 
-  <img src="conv.4.png">
+    </section>
 
-    <img src="conv.5.png"> 
+    <!-- Bloc 3: Comparació amb ChatGPT -->
+    <section class="section-card">
 
-    <img src="conv.6.png"> 
+      <h2 class="section-heading">
+        <i class="fa-solid fa-robot"></i>
+        Comparació amb ChatGPT
+      </h2>
 
-     <img src="conv.7.png"> 
+      <p class="lead">
+        En el meu cas, li he demanat a ChatGPT que em donés un article de
+        Google Acadèmic que comparés l'enciam ecològic amb el convencional,
+        sense inventar-se les dades, i que també em proporcionés el DOI.
+      </p>
 
-    <p class="lead">
-Això vol dir que ChatGPT es pot equivocar, es pot inventar les coses o et pot donar una resposta correcta. Però no sempre et donarà
-la resposta correcta a la primera, o com m'ha passat a mi, que et dona bé l'article però les dades res a veure perque no pot accedir,
-encara que de vegades accedeix de manera ilegal.
-    </p>
-    
+      <p class="lead">
+        Al principi em va donar un article, però quan li vaig demanar una
+        taula d'aquell article, em va mostrar una taula d'un altre document.
+        Després li vaig preguntar quina quantitat d'àcid cafeic tenia l'enciam
+        i em va donar unes dades que suposadament corresponien al meu article.
+      </p>
+
+      <div class="image-card">
+        <img src="chatgpt1.png" alt="Primera resposta de ChatGPT">
+        <div class="image-caption">
+          <strong>Imatge 1. Primera resposta de ChatGPT</strong>
+          Captura de la resposta inicial de ChatGPT sobre l'article científic
+          i les dades de l'enciam.
+        </div>
+      </div>
+
+      <p class="lead">
+        Després li vaig preguntar com havia aconseguit accedir a aquella
+        informació i em va donar la resposta següent:
+      </p>
+
+      <div class="image-card">
+        <img src="chatgpt2.png" alt="Explicació de ChatGPT">
+        <div class="image-caption">
+          <strong>Imatge 2. Explicació de ChatGPT</strong>
+          Captura de l'explicació que va donar ChatGPT sobre l'accés al document.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Bloc 4: Errors i respostes de la IA -->
+    <section class="section-card">
+
+      <h2 class="section-heading">
+        <i class="fa-solid fa-images"></i>
+        Procés de la conversa i errors detectats
+      </h2>
+
+      <p class="lead">
+        Però abans de donar-me l'article que he triat, em proporcionava
+        articles que no tenien res a veure amb el tema o em deia que no
+        volia inventar-se les coses. Tot i això, al principi em va donar
+        el nom de l'article triat, però les dades que m'oferia eren errònies.
+      </p>
+
+      <p class="lead">
+        A continuació es mostren diferents captures de la conversa amb
+        ChatGPT, que permeten observar el procés i les respostes que vaig
+        obtenir durant la recerca.
+      </p>
+
+      <div class="gallery-grid">
+
+        <div class="image-card">
+          <img src="conv.1.png" alt="Primera captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 1</strong>
+            Primera part de la conversa amb ChatGPT.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.2.png" alt="Segona captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 2</strong>
+            Continuació de la conversa i de les respostes de la IA.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.3.png" alt="Tercera captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 3</strong>
+            Una altra part del procés de consulta.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.4.png" alt="Quarta captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 4</strong>
+            Continuació de les preguntes i respostes.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.5.png" alt="Cinquena captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 5</strong>
+            Més informació de la conversa amb ChatGPT.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.6.png" alt="Sisena captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 6</strong>
+            Una altra resposta obtinguda durant la recerca.
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="conv.7.png" alt="Setena captura de la conversa">
+          <div class="image-caption">
+            <strong>Captura 7</strong>
+            Última captura d'aquesta part de la conversa.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Bloc 5: Conclusió -->
+    <section class="section-card">
+
+      <h2 class="section-heading">
+        <i class="fa-solid fa-lightbulb"></i>
+        Reflexió final
+      </h2>
+
+      <div class="conclusion">
+        <h2>Què he après d'aquesta experiència?</h2>
+
+        <p class="lead mb-0">
+          Això vol dir que ChatGPT es pot equivocar, es pot inventar
+          informació o també pot donar una resposta correcta. Però no
+          sempre donarà la resposta correcta a la primera. Com m'ha passat
+          a mi, pot proporcionar correctament el nom d'un article, però
+          donar dades que no hi tenen res a veure perquè no pot accedir
+          al document o no n'ha pogut verificar el contingut.
+        </p>
+      </div>
+
+    </section>
+
   </main>
+
+  <footer>
+    <p>Web De Nehal · Projecte de Digitalització</p>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
-    // Mode clar/fosc amb canvi d'icona
+    // Canvi entre el mode clar i el mode fosc
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
 
