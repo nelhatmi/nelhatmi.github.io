@@ -50,16 +50,17 @@
       line-height: 1.7;
       color: var(--text);
       background: #edf3ed;
+      transition: background 0.3s, color 0.3s;
     }
 
     /* Capçalera */
     header {
       background: linear-gradient(135deg, #1b5e20, #43a047);
       color: white;
-      padding: 35px 30px;
-      border-radius: 18px;
+      padding: 38px 32px;
+      border-radius: 20px;
       margin-bottom: 28px;
-      box-shadow: 0 6px 20px rgba(27, 94, 32, 0.18);
+      box-shadow: 0 8px 25px rgba(27, 94, 32, 0.18);
     }
 
     header h1 {
@@ -78,9 +79,9 @@
     /* Contingut */
     main {
       background: white;
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: 0 5px 22px rgba(0, 0, 0, .05);
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, .055);
       border: 1px solid #e0e9e0;
     }
 
@@ -89,10 +90,10 @@
       font-size: 1.25rem;
       margin-top: 2.3rem;
       margin-bottom: 1rem;
-      padding: 12px 15px;
+      padding: 13px 16px;
       background: var(--verd-clar);
       border-left: 5px solid var(--verd);
-      border-radius: 7px;
+      border-radius: 8px;
     }
 
     h3 {
@@ -121,16 +122,15 @@
       background: #fff;
       border: 1px solid #e4eae4;
       border-left: 5px solid var(--verd);
-      padding: 1.2rem 1.35rem;
-      margin: 1.2rem 0;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, .045);
+      padding: 1.3rem 1.4rem;
+      margin: 1.3rem 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .045);
     }
 
     .box.nota {
-      background: var(--groc);
+      background: #fffaf0;
       border-left-color: var(--taronja);
-      font-size: .95rem;
     }
 
     .box.result {
@@ -148,23 +148,41 @@
       border-left-color: var(--blau);
     }
 
-    /* Imatges */
+    /* IMATGES */
     .imatge {
+      display: block;
+      width: 100%;
       text-align: center;
-      margin: 22px auto;
+      margin: 28px auto;
+      padding: 15px;
+      background: #f8fbf8;
+      border: 1px solid #e0e9e0;
+      border-radius: 14px;
     }
 
     .imatge img {
       display: block;
-      max-width: 100%;
+      width: 100%;
+      max-width: 850px;
       height: auto;
-      max-height: 650px;
+      max-height: none;
       object-fit: contain;
-      margin: 12px auto;
-      border-radius: 12px;
+      margin: 10px auto;
+      border-radius: 10px;
       border: 1px solid #dce5dc;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, .09);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
       background: white;
+    }
+
+    .error-imatge {
+      display: none;
+      color: #b71c1c;
+      background: #ffebee;
+      border: 1px solid #ffcdd2;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px auto;
+      overflow-wrap: anywhere;
     }
 
     .peu-imatge {
@@ -177,10 +195,10 @@
     .taula-wrap {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
       background: #fff;
-      margin: 1.2rem 0;
+      margin: 1.3rem 0;
       border: 1px solid #dce8dc;
     }
 
@@ -197,7 +215,7 @@
     table.comparacio th,
     table.comparacio td {
       border: 1px solid #d5e3d5;
-      padding: .7rem .75rem;
+      padding: .75rem;
       text-align: center;
     }
 
@@ -251,11 +269,11 @@
     .calc {
       background: #f8fbf8;
       border: 1px solid #d8e6d8;
-      border-radius: 10px;
-      padding: 1.2rem;
-      margin: 1rem 0;
+      border-radius: 12px;
+      padding: 1.3rem;
+      margin: 1.2rem 0;
       overflow-x: auto;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .035);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .035);
     }
 
     .calc .et {
@@ -264,7 +282,7 @@
       letter-spacing: .7px;
       color: #637363;
       font-weight: 750;
-      margin-bottom: .6rem;
+      margin-bottom: .7rem;
     }
 
     /* Conclusions */
@@ -272,14 +290,14 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.2rem;
-      margin: 1.2rem 0;
+      margin: 1.3rem 0;
     }
 
     .dues-cols > div {
       background: #fff;
-      border-radius: 10px;
-      padding: 1.2rem;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, .06);
+      border-radius: 12px;
+      padding: 1.3rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
       border: 1px solid #e4eae4;
     }
 
@@ -309,7 +327,7 @@
       text-align: center;
       color: #718071;
       font-size: .85rem;
-      padding: 22px 10px 5px;
+      padding: 25px 10px 5px;
     }
 
     /* Mòbils */
@@ -321,7 +339,7 @@
 
       header {
         padding: 25px 20px;
-        border-radius: 13px;
+        border-radius: 14px;
       }
 
       header h1 {
@@ -330,7 +348,7 @@
 
       main {
         padding: 18px;
-        border-radius: 13px;
+        border-radius: 14px;
       }
 
       h2 {
@@ -353,16 +371,141 @@
       table.comparacio td {
         padding: .45rem .4rem;
       }
+
+      .imatge {
+        padding: 8px;
+        margin: 20px auto;
+      }
+    }
+
+    /* Mode fosc */
+    body[data-tema="fosc"] {
+      background: #171d19;
+      color: #e7eee8;
+    }
+
+    body[data-tema="fosc"] main {
+      background: #222b25;
+      border-color: #3a493d;
+    }
+
+    body[data-tema="fosc"] h2 {
+      background: #2c4430;
+      color: #b9e2bd;
+      border-left-color: #66bb6a;
+    }
+
+    body[data-tema="fosc"] .box {
+      background: #29332c;
+      color: #e7eee8;
+      border-color: #435347;
+    }
+
+    body[data-tema="fosc"] .box.nota {
+      background: #3b3424;
+      border-left-color: #ffb74d;
+    }
+
+    body[data-tema="fosc"] .box.result {
+      background: #263d2b;
+      border-left-color: #81c784;
+    }
+
+    body[data-tema="fosc"] .box.avís {
+      background: #402b2b;
+      border-left-color: #ef5350;
+    }
+
+    body[data-tema="fosc"] .box.info {
+      background: #263747;
+      border-left-color: #64b5f6;
+    }
+
+    body[data-tema="fosc"] .imatge {
+      background: #29332c;
+      border-color: #435347;
+    }
+
+    body[data-tema="fosc"] .calc {
+      background: #29332c;
+      border-color: #435347;
+    }
+
+    body[data-tema="fosc"] .calc .et {
+      color: #b9c9bb;
+    }
+
+    body[data-tema="fosc"] .dues-cols > div {
+      background: #29332c;
+      border-color: #435347;
+    }
+
+    body[data-tema="fosc"] .taula-wrap {
+      background: #29332c;
+      border-color: #435347;
+    }
+
+    body[data-tema="fosc"] table.resum tbody tr:nth-child(even) {
+      background: #303d33;
+    }
+
+    body[data-tema="fosc"] table.resum tbody tr:hover {
+      background: #3a5140;
+    }
+
+    body[data-tema="fosc"] table.comparacio tbody tr.bil {
+      background: #263747;
+    }
+
+    body[data-tema="fosc"] table.comparacio tbody tr.uni {
+      background: #402b2b;
+    }
+
+    body[data-tema="fosc"] a {
+      color: #a5d6a7;
+    }
+
+    body[data-tema="fosc"] footer {
+      color: #aab8ac;
+    }
+
+    /* Botó de tema */
+    .theme-button {
+      display: block;
+      margin: 0 auto 18px;
+      padding: 9px 16px;
+      border: 1px solid #c8d9c9;
+      border-radius: 30px;
+      background: white;
+      color: #1b5e20;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .theme-button:hover {
+      background: var(--verd-clar);
+      transform: translateY(-2px);
+    }
+
+    body[data-tema="fosc"] .theme-button {
+      background: #29332c;
+      color: #b9e2bd;
+      border-color: #435347;
     }
   </style>
 </head>
 
-<body>
+<body data-tema="clar">
 
   <header>
     <h1>Estudi de l'enciam ecològic i convencional</h1>
     <p>Comparació de dades i anàlisi estadística</p>
   </header>
+
+  <button class="theme-button" id="themeToggle" type="button">
+    <span id="themeIcon">🌙</span> Canviar mode clar/fosc
+  </button>
 
   <main>
 
@@ -374,7 +517,13 @@
       Per exemple: el meu artícle de l’enciam, veig un gràfic que posa aquelles dades. Aquesta es l'imatge de la fórmula de la t de student:
 
       <div class="imatge">
-        <img src="t.student.png" alt="Fórmula de la t de Student">
+        <img src="./t.student.png"
+             alt="Fórmula de la t de Student"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="error-imatge">
+          No s'ha trobat la imatge <strong>t.student.png</strong>.
+          Comprova que el fitxer estigui pujat a la mateixa carpeta que aquest HTML i que el nom sigui exacte.
+        </div>
       </div>
 
       L'article dóna
@@ -382,7 +531,13 @@
       per a cada grup. Pots veure les dades de l'article en la seguent captura de pantalla:
 
       <div class="imatge">
-        <img src="taula.1.png" alt="Taula de dades de l'article">
+        <img src="./taula.1.png"
+             alt="Taula de dades de l'article"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="error-imatge">
+          No s'ha trobat la imatge <strong>taula.1.png</strong>.
+          Comprova que el fitxer estigui pujat a la mateixa carpeta que aquest HTML i que el nom sigui exacte.
+        </div>
       </div>
 
       <p>La taula anterior prové de l'article científic que citem en estil APA7 que es molt utilitzat
@@ -395,7 +550,7 @@
 
       <p>Durazzo A., Azzini E., Lazzé M. C., Raguzzini A., Pizzala R., Maiani G., Palomba L. i Maiani G. (2013) ANTIOXIDANTS IN ITALIAN HEAD LETTUCE (LACTUCA SATIVA
       VAR. CAPITATA L.) GROWN IN ORGANIC AND CONVENTIONAL
-      SYSTEMS UNDER GREENHOUSE CONDITIONS. <a href="https://doi.org/10.1111/jfbc.12025">DOI</a></p>
+      SYSTEMS UNDER GREENHOUSE CONDITIONS. <a href="https://doi.org/10.1111/jfbc.12025" target="_blank" rel="noopener">DOI</a></p>
     </div>
 
     <h2>1. Dades extretes de l'article</h2>
@@ -533,6 +688,24 @@
   <footer>
     Estudi de l'enciam ecològic i convencional
   </footer>
+
+  <script>
+    // Canvi entre mode clar i mode fosc
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    themeToggle.addEventListener('click', () => {
+      const modeActual = document.body.getAttribute('data-tema');
+
+      if (modeActual === 'fosc') {
+        document.body.setAttribute('data-tema', 'clar');
+        themeIcon.textContent = '🌙';
+      } else {
+        document.body.setAttribute('data-tema', 'fosc');
+        themeIcon.textContent = '☀️';
+      }
+    });
+  </script>
 
 </body>
 </html>
