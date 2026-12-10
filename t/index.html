@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estudi de l'enciam ecològic i convencional</title>
 
-  <!-- MathJax per mostrar les fórmules matemàtiques -->
   <script>
     window.MathJax = {
       tex: {
@@ -15,7 +14,6 @@
       svg: { fontCache: 'global' }
     };
   </script>
-
   <script id="MathJax-script" async
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
@@ -53,7 +51,6 @@
       transition: background 0.3s, color 0.3s;
     }
 
-    /* Capçalera */
     header {
       background: linear-gradient(135deg, #1b5e20, #43a047);
       color: white;
@@ -76,7 +73,6 @@
       font-size: .95rem;
     }
 
-    /* Contingut */
     main {
       background: white;
       padding: 32px;
@@ -117,7 +113,6 @@
       color: #12451b;
     }
 
-    /* Caixes informatives */
     .box {
       background: #fff;
       border: 1px solid #e4eae4;
@@ -148,7 +143,7 @@
       border-left-color: var(--blau);
     }
 
-    /* IMATGES */
+    /* Imatges */
     .imatge {
       display: block;
       width: 100%;
@@ -165,7 +160,6 @@
       width: 100%;
       max-width: 850px;
       height: auto;
-      max-height: none;
       object-fit: contain;
       margin: 10px auto;
       border-radius: 10px;
@@ -322,7 +316,6 @@
       color: var(--vermell);
     }
 
-    /* Peu de pàgina */
     footer {
       text-align: center;
       color: #718071;
@@ -511,49 +504,36 @@
 
     <div class="box nota">
       <strong>Context.</strong> Jo Nehal he trobat un article científic en <em>Google Acadèmic</em> que compara el contingut de
-      <strong>àcid cafeic i àcid clorogenic (mg/100 g)</strong> en enciams ecològics vs. convencionals. Comprovaré el que diu l’article
-      s’ajusta a un text estadístic, per exemple, la T de Student. Per calcular la t de student, necessitem 3 dades: la mitjana de cada grup, la
-      variabilitat de cada grup (sd=standar deviation, sem=standar error of the mean) i el número d’aliments que s’ha de analitzar de cada grup (N).
-      Per exemple: el meu artícle de l’enciam, veig un gràfic que posa aquelles dades. Aquesta es l'imatge de la fórmula de la t de student:
+      <strong>àcid cafeic i àcid clorogènic (mg/100 g)</strong> en enciams ecològics vs. convencionals. Comprovaré si el que diu l’article
+      s’ajusta a un test estadístic, per exemple, la prova t de Welch. Per calcular la prova t, necessitem 3 dades: la mitjana de cada grup, la
+      variabilitat de cada grup (SD = desviació estàndard) i el nombre de mostres que s’han d’analitzar de cada grup (N).
+
+      La fórmula i el càlcul amb les dades correctes es mostren més avall, a l’apartat 2.
+
+      <p>L’article dona la <strong>mitjana</strong>, la <strong>desviació estàndard (SD)</strong> i la <strong>mida de mostra (n)</strong>
+      per a cada grup. Pots veure les dades de l’article en la captura següent:</p>
 
       <div class="imatge">
-        <img src="./t.student.png"
-             alt="Fórmula de la t de Student"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div class="error-imatge">
-          No s'ha trobat la imatge <strong>t.student.png</strong>.
-          Comprova que el fitxer estigui pujat a la mateixa carpeta que aquest HTML i que el nom sigui exacte.
-        </div>
-      </div>
-
-      L'article dóna
-      <strong>mitjana</strong>, <strong>desviació estàndard (SD)</strong> i <strong>mida de mostra (n)</strong>
-      per a cada grup. Pots veure les dades de l'article en la seguent captura de pantalla:
-
-      <div class="imatge">
-        <img src="./taula.1.png"
+        <img src="./taula.1.webp"
              alt="Taula de dades de l'article"
              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="error-imatge">
-          No s'ha trobat la imatge <strong>taula.1.png</strong>.
+          No s’ha trobat la imatge <strong>taula.1.webp</strong>.
           Comprova que el fitxer estigui pujat a la mateixa carpeta que aquest HTML i que el nom sigui exacte.
         </div>
+        <div class="peu-imatge">Dades de l’article: mitjana, desviació estàndard i mida de mostra.</div>
       </div>
 
-      <p>La taula anterior prové de l'article científic que citem en estil APA7 que es molt utilitzat
-      en educació i psicologia perque va ser creat per la Associació
-      Americana de psicòlegs. En la seva setena edició. Enginyeria s'utilitza l'estil de
-      cites IEEE que es de l'institut de engenyers electrics i electronics.
-      Publicar en una revista d'aquestes pot suposar uns 3.000$, hi ha algunes revistes gratuites
-      i algunes revistes híbrides qu epots decidir pagar o no pagar. Si pagues tothom té accés a la
-      revista només el teu article concret, i si no ho fas les persones han de pagar per veure'l.</p>
+      <p>La taula anterior prové de l’article científic que citem en estil APA 7, molt utilitzat
+      en educació i psicologia perquè va ser creat per l’Associació Americana de Psicologia.
+      En enginyeria s’utilitza l’estil de cites IEEE, de l’Institut d’Enginyers Elèctrics i Electrònics.</p>
 
-      <p>Durazzo A., Azzini E., Lazzé M. C., Raguzzini A., Pizzala R., Maiani G., Palomba L. i Maiani G. (2013) ANTIOXIDANTS IN ITALIAN HEAD LETTUCE (LACTUCA SATIVA
-      VAR. CAPITATA L.) GROWN IN ORGANIC AND CONVENTIONAL
-      SYSTEMS UNDER GREENHOUSE CONDITIONS. <a href="https://doi.org/10.1111/jfbc.12025" target="_blank" rel="noopener">DOI</a></p>
+      <p>Durazzo A., Azzini E., Lazzé M. C., Raguzzini A., Pizzala R., Maiani G., Palomba L. i Maiani G. (2013).
+      <em>ANTIOXIDANTS IN ITALIAN HEAD LETTUCE (LACTUCA SATIVA VAR. CAPITATA L.) GROWN IN ORGANIC AND CONVENTIONAL SYSTEMS UNDER GREENHOUSE CONDITIONS.</em>
+      <a href="https://doi.org/10.1111/jfbc.12025" target="_blank" rel="noopener">DOI</a></p>
     </div>
 
-    <h2>1. Dades extretes de l'article</h2>
+    <h2>1. Dades extretes de l’article</h2>
 
     <div class="taula-wrap">
       <table class="resum">
@@ -571,14 +551,14 @@
             <td>Ecològic (A)</td>
             <td>10</td>
             <td>15,93</td>
-            <td>1,59^2</td>
+            <td>1,59</td>
             <td>2,5281</td>
           </tr>
           <tr>
             <td>Convencional (B)</td>
             <td>10</td>
             <td>22,24</td>
-            <td>7,74^2</td>
+            <td>7,74</td>
             <td>59,9076</td>
           </tr>
         </tbody>
@@ -590,19 +570,25 @@
     <div class="calc">
       <div class="et">Estadístic t</div>
       \[
-        t = \frac{9{,}80 - 8{,}90}{\sqrt{\dfrac{1{,}44}{12} + \dfrac{1{,}21}{12}}}
-          = \frac{0{,}90}{\sqrt{0{,}1200 + 0{,}1008}}
-          = \frac{0{,}90}{0{,}4700} \approx 1{,}915
+        t = \frac{15{,}93 - 22{,}24}
+        {\sqrt{\dfrac{2{,}5281}{10} + \dfrac{59{,}9076}{10}}}
+        = \frac{-6{,}31}{\sqrt{0{,}25281 + 5{,}99076}}
+        = \frac{-6{,}31}{2{,}4987}
+        \approx -2{,}525
       \]
     </div>
 
     <div class="calc">
       <div class="et">Graus de llibertat de Welch</div>
       \[
-        df = \frac{(0{,}1200 + 0{,}1008)^2}{\dfrac{0{,}1200^2}{11} + \dfrac{0{,}1008^2}{11}}
-           = \frac{0{,}2208^2}{0{,}001309 + 0{,}000924}
-           \approx 21{,}8 \;\to\; 21
+        df =
+        \frac{(0{,}25281 + 5{,}99076)^2}
+        {\dfrac{0{,}25281^2}{9} + \dfrac{5{,}99076^2}{9}}
+        =
+        \frac{6{,}24357^2}{0{,}007102 + 3{,}9877}
+        \approx 9{,}76
       \]
+      <p>Per consultar la taula t, utilitzem 9 graus de llibertat, arrodonint cap avall.</p>
     </div>
 
     <h2>3. Comparació amb la taula t (α = 0,05)</h2>
@@ -619,15 +605,15 @@
         </thead>
         <tbody>
           <tr class="bil">
-            <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 21)</span></td>
-            <td>2,080</td>
-            <td>\(1{,}915 < 2{,}080\)</td>
-            <td class="no">❌ No rebutgem H₀</td>
+            <td><strong>Bilateral</strong><br><span style="font-size:.8rem">(α/2 = 0,025, df = 9)</span></td>
+            <td>2,262</td>
+            <td>\(|-2{,}525| > 2{,}262\)</td>
+            <td class="ok">✅ Rebutgem H₀</td>
           </tr>
           <tr class="uni">
-            <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 21)</span></td>
-            <td>1,721</td>
-            <td>\(1{,}915 > 1{,}721\)</td>
+            <td><strong>Unilateral</strong><br><span style="font-size:.8rem">(α = 0,05, df = 9)</span></td>
+            <td>−1,833</td>
+            <td>\(-2{,}525 < -1{,}833\)</td>
             <td class="ok">✅ Rebutgem H₀</td>
           </tr>
         </tbody>
@@ -640,27 +626,27 @@
       <div class="bil">
         <h4>Conclusió bilateral</h4>
         <p>
-          Amb un contrast <strong>bilateral</strong> (α = 0,05), \(t = 1{,}915\)
-          <strong>no supera</strong> el valor crític \(t_{0{,}025}(21) = 2{,}080\).
+          Amb un contrast <strong>bilateral</strong> (α = 0,05), el valor absolut de
+          l’estadístic és \(|t| = 2{,}525\), que <strong>supera</strong> el valor crític
+          \(t_{0{,}025}(9) = 2{,}262\).
         </p>
         <p>
-          Per tant, <strong>no hi ha evidència suficient</strong> per afirmar que el contingut de licopè
-          difereixi entre tomàquets ecològics i convencionals. La diferència observada
-          (0,90 mg/100 g) podria ser deguda a l'atzar mostral.
+          Per tant, <strong>rebutgem H₀</strong>: hi ha una diferència estadísticament
+          significativa entre les mitjanes dels dos grups. En aquestes dades, la mitjana
+          de l’enciam convencional (22,24) és superior a la de l’ecològic (15,93).
         </p>
       </div>
 
       <div class="uni">
         <h4>Conclusió unilateral</h4>
         <p>
-          Si <strong>abans de veure les dades</strong> haguéssim formulat la hipòtesi direccional
-          \(H_1: \mu_{eco} > \mu_{conv}\) (per exemple, perquè estudis previs suggereixen que l'estrès
-          de la planta afavoreix la síntesi de licopè), amb un contrast <strong>unilateral</strong> (α = 0,05),
-          \(t = 1{,}915\) <strong>sí supera</strong> el valor crític \(t_{0{,}05}(21) = 1{,}721\).
+          Si abans de veure les dades s’hagués formulat la hipòtesi direccional
+          \(H_1: \mu_{eco} < \mu_{conv}\), el contrast unilateral també seria significatiu:
+          \(t = -2{,}525\) és menor que el valor crític \(-1{,}833\) (α = 0,05; df = 9).
         </p>
         <p>
-          Conclouríem que el tomàquet ecològic té <strong>significativament més licopè</strong>
-          que el convencional.
+          Per tant, <strong>rebutgem H₀</strong> a favor de la hipòtesi que la mitjana
+          de l’enciam ecològic és inferior a la del convencional.
         </p>
       </div>
     </div>
@@ -668,19 +654,20 @@
     <h2>5. Lliçó didàctica</h2>
 
     <div class="box avís">
-      <strong>⚠️ El mateix conjunt de dades pot donar conclusions oposades segons el tipus de contrast!</strong>
+      <strong>⚠️ El mateix conjunt de dades pot donar conclusions diferents segons el tipus de contrast!</strong>
       <ul style="margin:.5rem 0 0">
-        <li><strong>Bilateral</strong> → més conservador, més difícil rebutjar H₀.</li>
-        <li><strong>Unilateral</strong> → més potent, però <strong>només vàlid si la direcció s'havia decidit abans de mirar les dades</strong>.</li>
-        <li>Triar unilateral <em>després</em> de veure que el bilateral no és significatiu és <strong>mala praxi</strong> (infla el risc d'error tipus I).</li>
+        <li><strong>Bilateral</strong> → comprova si hi ha diferències en qualsevol direcció.</li>
+        <li><strong>Unilateral</strong> → comprova una direcció concreta, però només és vàlid si s’ha decidit abans de mirar les dades.</li>
+        <li>Triar unilateral <em>després</em> de veure els resultats és mala praxi perquè augmenta el risc d’error de tipus I.</li>
       </ul>
     </div>
 
     <div class="box result">
-      <strong>Resum en una línia:</strong> Amb les mateixes dades (\(t = 1{,}915\), df = 21):
-      bilateral → <strong>no significatiu</strong>; unilateral → <strong>significatiu</strong>.
-      La diferència és que el bilateral reparteix α entre les dues cues i exigeix un \(t\)
-      més gran per rebutjar H₀.
+      <strong>Resum en una línia:</strong> Amb les mateixes dades (\(t = -2{,}525\), df ≈ 9,76):
+      el contrast bilateral és <strong>significatiu</strong>; el contrast unilateral
+      (\(H_1: \mu_{eco} < \mu_{conv}\)) també és <strong>significatiu</strong>.
+      La diferència és que el contrast bilateral comprova les dues direccions, mentre que
+      el unilateral només comprova la direcció establerta prèviament.
     </div>
 
   </main>
